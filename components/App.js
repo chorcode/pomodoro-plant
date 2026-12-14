@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import AuthForm from "./AuthForm";
 import Timer from "./Timer";
+import WeatherBadge from "./WeatherBadge";
 
 async function fetchSession() {
     const me = await fetch("/api/me").then((r) => r.json());
@@ -52,6 +53,7 @@ async function fetchSession() {
             {user.username} さん <button onClick={handleLogout}>ログアウト</button>
         </p>
         <Timer initialMinutes={total} />
+        <WeatherBadge />
         </>
     );
 }
