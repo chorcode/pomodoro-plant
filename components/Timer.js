@@ -1,19 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  formatTime,
-  getNextMode,
-  getDurationSeconds,
-  WORK_MINUTES,
-} from "../lib/timer";
+import { formatTime, getNextMode, getDurationSeconds } from "../lib/timer";
 import PlantView from "./PlantView";
 
-export default function Timer() {
+export default function Timer({ initialMinutes = 0 }) {
   const [mode, setMode] = useState("work");
   const [secondsLeft, setSecondsLeft] = useState(getDurationSeconds("work"));
   const [running, setRunning] = useState(false);
-  const [totalMinutes, setTotalMinutes] = useState(0);
+  const [totalMinutes, setTotalMinutes] = useState(initialMinutes);
+  const [message, setMessage] = useState("");
   const endTimeRef = useRef(null);
 
   useEffect(() => {
@@ -27,10 +23,19 @@ export default function Timer() {
         return;
       }
 
-      // 時間切れ：作業をやりきったときだけ成長する
+      // 作業をやりきったときだけ、サーバーに記録して成長させる
       if (mode === "work") {
-        setTotalMinutes((t) => t + WORK_MINUTES);
+        fetch("/api/sessions", { method: "POST" })
+          .then((res) => {
+            if (!res.ok) throw new Error("save failed");
+            return res.json();
+          })
+          .then((data) => setTotalMinutes(data.totalMinutes))
+          .catch(() =>
+            setMessage("記録の保存に失敗したよ（成長は反映されないよ）")
+          );
       }
+
       const next = getNextMode(mode);
       setMode(next);
       setSecondsLeft(getDurationSeconds(next));
@@ -41,6 +46,7 @@ export default function Timer() {
   }, [running, mode]);
 
   function handleStart() {
+    setMessage("");
     endTimeRef.current = Date.now() + secondsLeft * 1000;
     setRunning(true);
   }
@@ -65,6 +71,8 @@ export default function Timer() {
         <button onClick={handleStart}>開始</button>
       )}
       <button onClick={handleReset}>リセット</button>
+
+      {message && <p role="alert">{message}</p>}
 
       <PlantView totalMinutes={totalMinutes} />
     </section>
