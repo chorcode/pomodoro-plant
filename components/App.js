@@ -61,7 +61,7 @@ async function fetchSession() {
                 <span>{user.username} さん</span>
                 <button
                     onClick={handleLogout}
-                    className="rounded-lg px-3 py-1 text-stone-500 transition hover:bg-stone-200"
+                    className="rounded-lg px-3 py-1 text-stone-500 transition hover:bg-stone-200 cursor-pointer"
                 >
                     ログアウト
                 </button>

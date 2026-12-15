@@ -33,7 +33,7 @@ test("都市を変えると、その都市で天気を取り直す", async () =>
         Promise.resolve({ city: "札幌", temperature: -2, weatherCode: 71 }),
     });
     render(<WeatherBadge />);
-    fireEvent.change(screen.getByLabelText("天気の都市"), {
+    fireEvent.change(screen.getByLabelText("表示する都市"), {
         target: { value: "sapporo" },
     });
     expect(await screen.findByText("札幌：雪 -2℃")).toBeInTheDocument();

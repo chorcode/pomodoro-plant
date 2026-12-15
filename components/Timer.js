@@ -5,10 +5,10 @@ import { formatTime, getNextMode, getDurationSeconds } from "../lib/timer";
 import PlantView from "./PlantView";
 
 const primaryBtn =
-  "rounded-xl bg-emerald-600 px-5 py-2 font-medium text-sm text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2";
+  "rounded-xl bg-emerald-600 px-5 py-2 font-medium text-sm text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 cursor-pointer";
 
 const secondaryBtn =
-  "rounded-xl bg-stone-100 px-3 py-2 font-medium text-sm text-stone-700 transition hover:bg-stone-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2";
+  "rounded-xl bg-stone-100 px-3 py-2 font-medium text-sm text-stone-700 transition hover:bg-stone-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2 cursor-pointer";
 
 export default function Timer({ initialMinutes = 0 }) {
   const [mode, setMode] = useState("work");
