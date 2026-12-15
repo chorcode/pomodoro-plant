@@ -44,16 +44,30 @@ async function fetchSession() {
         setUser(null);
     }
 
-    if (user === undefined) return <p>読み込み中…</p>;
-    if (user === null) return <AuthForm onSuccess={handleAuthSuccess} />;
+    if (user === undefined) {
+        return <p className="text-stone-500">読み込み中…</p>;
+    }
+    if (user === null) {
+        return (
+        <div className="w-full max-w-sm">
+            <AuthForm onSuccess={handleAuthSuccess} />
+        </div>
+        );
+    }
 
-    return (
-        <>
-        <p>
-            {user.username} さん <button onClick={handleLogout}>ログアウト</button>
-        </p>
-        <Timer initialMinutes={total} />
-        <WeatherBadge />
-        </>
+      return (
+        <div className="w-full space-y-3">
+            <div className="flex items-center justify-center gap-20 text-sm text-stone-600">
+                <span>{user.username} さん</span>
+                <button
+                    onClick={handleLogout}
+                    className="rounded-lg px-3 py-1 text-stone-500 transition hover:bg-stone-200"
+                >
+                    ログアウト
+                </button>
+            </div>
+            <Timer initialMinutes={total} />
+            <WeatherBadge />
+        </div>
     );
 }

@@ -4,6 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { formatTime, getNextMode, getDurationSeconds } from "../lib/timer";
 import PlantView from "./PlantView";
 
+const primaryBtn =
+  "rounded-xl bg-emerald-600 px-5 py-2 font-medium text-sm text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2";
+
+const secondaryBtn =
+  "rounded-xl bg-stone-100 px-3 py-2 font-medium text-sm text-stone-700 transition hover:bg-stone-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2";
+
 export default function Timer({ initialMinutes = 0 }) {
   const [mode, setMode] = useState("work");
   const [secondsLeft, setSecondsLeft] = useState(getDurationSeconds("work"));
@@ -60,21 +66,53 @@ export default function Timer({ initialMinutes = 0 }) {
     setSecondsLeft(getDurationSeconds(mode));
   }
 
+  const isWork = mode === "work";
+
   return (
-    <section>
-      <p>{mode === "work" ? "集中タイム" : "休憩タイム"}</p>
-      <p style={{ fontSize: "4rem" }}>{formatTime(secondsLeft)}</p>
+    <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-stone-200 md:grid md:grid-cols-2 md:items-center md:gap-6">
+      <div className="text-center">
+        <p
+          className={`inline-block rounded-full px-4 py-1 text-sm font-medium ${
+            isWork
+              ? "bg-emerald-100 text-emerald-800"
+              : "bg-sky-100 text-sky-800"
+          }`}
+        >
+          {isWork ? "集中タイム" : "休憩タイム"}
+        </p>
 
-      {running ? (
-        <button onClick={handlePause}>一時停止</button>
-      ) : (
-        <button onClick={handleStart}>開始</button>
-      )}
-      <button onClick={handleReset}>リセット</button>
+        <p className="my-3 text-6xl font-bold tabular-nums text-stone-800 md:text-7xl">
+          {formatTime(secondsLeft)}
+        </p>
 
-      {message && <p role="alert">{message}</p>}
+        <div className="flex justify-center gap-3">
+          {running ? (
+            <button onClick={handlePause} className={primaryBtn}>
+              一時停止
+            </button>
+          ) : (
+            <button onClick={handleStart} className={primaryBtn}>
+              開始
+            </button>
+          )}
+          <button onClick={handleReset} className={secondaryBtn}>
+            リセット
+          </button>
+        </div>
 
-      <PlantView totalMinutes={totalMinutes} />
+        {message && (
+          <p
+            role="alert"
+            className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800"
+          >
+            {message}
+          </p>
+        )}
+      </div>
+
+      <div className="mt-4 border-t border-stone-100 pt-4 md:mt-0 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+        <PlantView totalMinutes={totalMinutes} />
+      </div>
     </section>
   );
 }
